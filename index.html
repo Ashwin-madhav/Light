@@ -1,0 +1,397 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Encoder AV | Professional Lighting Solutions</title>
+    <!-- Branding Fonts -->
+    <link href="https://fonts.googleapis.com/css2?family=Rajdhani:wght@400;600;700&family=Inter:wght@300;400;600&display=swap" rel="stylesheet">
+    
+    <style>
+        :root {
+            /* Encoder AV Brand Colors - Consistent with Video/Audio pages */
+            --bg-dark: #0a0a0a;
+            --bg-card: #141414;
+            --accent: #00f2ea; /* Neon Cyan */
+            --accent-dim: #007d79;
+            --text-main: #ffffff;
+            --text-muted: #888888;
+            --border-color: #333333;
+        }
+
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            background-color: var(--bg-dark);
+            color: var(--text-main);
+            font-family: 'Inter', sans-serif;
+            line-height: 1.6;
+        }
+
+        h1, h2, h3, .brand {
+            font-family: 'Rajdhani', sans-serif;
+            text-transform: uppercase;
+        }
+
+        /* --- Navigation --- */
+        nav {
+            background: rgba(10, 10, 10, 0.95);
+            padding: 20px 5%;
+            position: fixed;
+            width: 100%;
+            top: 0;
+            z-index: 1000;
+            border-bottom: 1px solid var(--border-color);
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            backdrop-filter: blur(10px);
+        }
+
+        .brand {
+            font-size: 1.8rem;
+            font-weight: 700;
+            letter-spacing: 2px;
+            color: var(--text-main);
+        }
+
+        .brand span {
+            color: var(--accent);
+        }
+
+        .nav-links {
+            display: flex;
+            gap: 30px;
+        }
+
+        .nav-links a {
+            color: var(--text-main);
+            text-decoration: none;
+            font-size: 0.9rem;
+            font-weight: 600;
+            letter-spacing: 1px;
+            transition: color 0.3s;
+        }
+
+        .nav-links a:hover {
+            color: var(--accent);
+        }
+
+        .cta-btn {
+            padding: 10px 25px;
+            background: transparent;
+            border: 1px solid var(--accent);
+            color: var(--accent);
+            text-transform: uppercase;
+            font-weight: 700;
+            cursor: pointer;
+            transition: all 0.3s;
+        }
+
+        .cta-btn:hover {
+            background: var(--accent);
+            color: #000;
+            box-shadow: 0 0 15px rgba(0, 242, 234, 0.4);
+        }
+
+        /* --- Hero Section --- */
+        .hero {
+            height: 80vh;
+            /* Lighting-focused background image */
+            background: linear-gradient(rgba(0,0,0,0.5), rgba(0,0,0,0.8)), url('https://images.unsplash.com/photo-1504197371583-062e2133e9b3?ixlib=rb-1.2.1&auto=format&fit=crop&w=1920&q=80');
+            background-size: cover;
+            background-position: center;
+            display: flex;
+            flex-direction: column;
+            justify-content: center;
+            align-items: center;
+            text-align: center;
+            padding: 0 20px;
+            margin-top: 60px;
+        }
+
+        .hero h1 {
+            font-size: 4rem;
+            line-height: 1.1;
+            margin-bottom: 20px;
+            text-shadow: 0 0 20px rgba(0,0,0,0.8);
+        }
+
+        .hero p {
+            font-size: 1.2rem;
+            max-width: 600px;
+            color: #ccc;
+            margin-bottom: 40px;
+        }
+
+        /* --- Products Section --- */
+        .section-title {
+            text-align: center;
+            font-size: 2.5rem;
+            margin: 80px 0 60px;
+        }
+
+        .section-title span {
+            border-bottom: 3px solid var(--accent);
+        }
+
+        .container {
+            max-width: 1200px;
+            margin: 0 auto;
+            padding: 0 20px;
+        }
+
+        .product-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(350px, 1fr));
+            gap: 40px;
+            margin-bottom: 100px;
+        }
+
+        .product-card {
+            background: var(--bg-card);
+            border: 1px solid var(--border-color);
+            overflow: hidden;
+            transition: transform 0.3s, border-color 0.3s;
+            position: relative;
+        }
+
+        .product-card:hover {
+            transform: translateY(-10px);
+            border-color: var(--accent);
+        }
+
+        .card-image {
+            height: 250px;
+            width: 100%;
+            object-fit: cover;
+            filter: grayscale(30%);
+            transition: filter 0.3s;
+        }
+
+        .product-card:hover .card-image {
+            filter: grayscale(0%);
+        }
+
+        .card-content {
+            padding: 30px;
+        }
+
+        .card-content h3 {
+            font-size: 1.8rem;
+            margin-bottom: 10px;
+            color: var(--accent);
+        }
+
+        .card-content ul {
+            list-style: none;
+            margin-top: 15px;
+        }
+
+        .card-content li {
+            margin-bottom: 8px;
+            display: flex;
+            align-items: center;
+            color: var(--text-muted);
+        }
+
+        .card-content li::before {
+            content: '■';
+            color: var(--accent);
+            font-size: 10px;
+            margin-right: 10px;
+        }
+
+        /* --- Specs Table --- */
+        .specs-section {
+            background: #111;
+            padding: 80px 0;
+            border-top: 1px solid var(--border-color);
+        }
+
+        .specs-table {
+            width: 100%;
+            border-collapse: collapse;
+            margin-top: 40px;
+        }
+
+        .specs-table th, .specs-table td {
+            text-align: left;
+            padding: 20px;
+            border-bottom: 1px solid #333;
+        }
+
+        .specs-table th {
+            color: var(--accent);
+            font-family: 'Rajdhani', sans-serif;
+            font-size: 1.2rem;
+            text-transform: uppercase;
+        }
+
+        .specs-table tr:hover {
+            background: rgba(0, 242, 234, 0.05);
+        }
+
+        .tag {
+            display: inline-block;
+            background: #222;
+            padding: 5px 10px;
+            border-radius: 4px;
+            font-size: 0.8rem;
+            color: #fff;
+            margin-right: 5px;
+            border: 1px solid #444;
+        }
+
+        /* --- Footer --- */
+        footer {
+            background: #000;
+            padding: 50px 20px;
+            text-align: center;
+            border-top: 1px solid var(--border-color);
+            margin-top: 50px;
+        }
+
+        footer p {
+            color: var(--text-muted);
+            font-size: 0.9rem;
+        }
+
+        /* --- Mobile Responsive --- */
+        @media (max-width: 768px) {
+            .hero h1 { font-size: 2.5rem; }
+            .nav-links { display: none; }
+            .brand { font-size: 1.5rem; }
+        }
+    </style>
+</head>
+<body>
+
+    <!-- Navigation -->
+    <nav>
+        <div class="brand">ENCODER<span>AV</span></div>
+        <div class="nav-links">
+            <a href="index.html">Video / LED</a>
+            <a href="audio.html">Audio</a>
+            <a href="#" style="color:var(--accent);">Lighting</a>
+            <a href="#inventory">Inventory</a>
+        </div>
+        <button class="cta-btn">Get Light Quote</button>
+    </nav>
+
+    <!-- Hero Section -->
+    <section class="hero">
+        <h1>Atmospheric Engineering</h1>
+        <p>High-output intelligent lighting fixtures and control systems for concerts, corporate galas, and broadcast environments.</p>
+        <a href="#inventory" class="cta-btn" style="background: var(--accent); color: #000; text-decoration: none;">View Fixtures</a>
+    </section>
+
+    <!-- Lighting Categories -->
+    <section id="inventory" class="container">
+        <h2 class="section-title"><span>Lighting Inventory</span></h2>
+        
+        <div class="product-grid">
+            
+            <!-- Category 1: Intelligent / Moving Heads -->
+            <div class="product-card">
+                <img src="https://images.unsplash.com/photo-1533174072545-e8d4aa97edf9?ixlib=rb-1.2.1&auto=format&fit=crop&w=800&q=80" alt="Moving Head Beams" class="card-image">
+                <div class="card-content">
+                    <h3>Moving Heads</h3>
+                    <p>The workhorses of dynamic stage design. Our intelligent fixtures provide speed, precision, and infinite color mixing options.</p>
+                    <ul>
+                        <li>Hybrid Fixtures (Beam/Spot/Wash)</li>
+                        <li>CMY Color Mixing & Gobo Wheels</li>
+                        <li>High Output Discharge & LED Engines</li>
+                    </ul>
+                </div>
+            </div>
+
+            <!-- Category 2: Static / Theatre -->
+            <div class="product-card">
+                <img src="https://images.unsplash.com/photo-1544257270-b8d4c7987dc3?ixlib=rb-1.2.1&auto=format&fit=crop&w=800&q=80" alt="Theatrical Stage Lighting" class="card-image">
+                <div class="card-content">
+                    <h3>Stage & Static</h3>
+                    <p>Perfect key lighting for speakers and wash lighting for set design. High CRI ratings ensure natural skin tones on camera.</p>
+                    <ul>
+                        <li>LED Profile / Ellipsoidal (Lekos)</li>
+                        <li>Fresnels & COB Blinders</li>
+                        <li>Wireless / Battery Uplights</li>
+                    </ul>
+                </div>
+            </div>
+
+            <!-- Category 3: Control & FX -->
+            <div class="product-card">
+                <img src="https://images.unsplash.com/photo-1563297017-06282928d3e2?ixlib=rb-1.2.1&auto=format&fit=crop&w=800&q=80" alt="Lighting Console DMX" class="card-image">
+                <div class="card-content">
+                    <h3>Control & Atmospherics</h3>
+                    <p>The brain and texture of the show. Industry-standard consoles for complex programming and hazers to reveal the beams.</p>
+                    <ul>
+                        <li>GrandMA & Avolites Consoles</li>
+                        <li>Hazers, Fog, and Low-Lying Fog</li>
+                        <li>Art-Net / sACN Data Distribution</li>
+                    </ul>
+                </div>
+            </div>
+
+        </div>
+    </section>
+
+    <!-- Tech Specs Table -->
+    <section id="specs" class="specs-section">
+        <div class="container">
+            <h2 class="section-title"><span>Fixture Capabilities</span></h2>
+            <p style="text-align: center; color: var(--text-muted); margin-bottom: 40px;">Detailed specifications for technical riders and designers.</p>
+
+            <table class="specs-table">
+                <thead>
+                    <tr>
+                        <th>Fixture Type</th>
+                        <th>Application</th>
+                        <th>Key Specs</th>
+                        <th>Effect Description</th>
+                    </tr>
+                </thead>
+                <tbody>
+                    <tr>
+                        <td><span class="tag">Hybrid Moving Head</span></td>
+                        <td>Concerts / Festivals</td>
+                        <td>470W Discharge Lamp</td>
+                        <td>Sharp beams, aerial effects, pattern projection</td>
+                    </tr>
+                    <tr>
+                        <td><span class="tag">LED Wash Zoom</span></td>
+                        <td>Stage Wash / Colour</td>
+                        <td>19x40W RGBW</td>
+                        <td>Broad coverage, rich saturation, pixel mapping</td>
+                    </tr>
+                    <tr>
+                        <td><span class="tag">LED Ellipsoidal</span></td>
+                        <td>Key Light / Corporate</td>
+                        <td>3200k / 5600k (High CRI)</td>
+                        <td>Focusable beam, framing shutters for precision</td>
+                    </tr>
+                    <tr>
+                        <td><span class="tag">Atomic Strobe</span></td>
+                        <td>High Energy Moments</td>
+                        <td>3000W / LED Equiv</td>
+                        <td>Blinding flashes, pulse effects, crowd energy</td>
+                    </tr>
+                </tbody>
+            </table>
+        </div>
+    </section>
+
+    <!-- Contact / Footer -->
+    <footer>
+        <div class="brand">ENCODER<span>AV</span></div>
+        <p style="margin-top: 15px;">Visual & Atmospheric Engineering</p>
+        <p>&copy; 2025 Encoder AV. All Rights Reserved.</p>
+    </footer>
+
+</body>
+</html>
